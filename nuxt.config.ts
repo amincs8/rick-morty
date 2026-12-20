@@ -45,9 +45,17 @@ export default defineNuxtConfig({
   ],
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
+  imports: {
+    dirs: ["shared/**"],
+  },
   modules: ["@nuxt/fonts", "@nuxt/devtools"],
   nitro: {
     preset: "bun",
+  },
+  runtimeConfig: {
+    public: {
+      rickAndMortiApiBase: "",
+    },
   },
   vite: {
     plugins: [tailwindcss()],
