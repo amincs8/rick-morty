@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       bodyAttrs: {
-        class: "bg-page text-on-page",
+        class: "font-sans bg-page text-on-page",
       },
       link: [
         {
@@ -34,8 +34,15 @@ export default defineNuxtConfig({
     },
   },
   compatibilityDate: "2025-07-15",
+  components: [
+    {
+      path: "~/components",
+      pathPrefix: false,
+    },
+  ],
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
+  modules: ["@nuxt/fonts"],
   nitro: {
     preset: "bun",
   },
