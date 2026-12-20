@@ -75,5 +75,5 @@
     "editor.defaultFormatter": "oxc.oxc-vscode"
   },
   "js/ts.preferences.preferTypeOnlyAutoImports": true,
-  "tailwindCSS.experimental.configFile": "src/assets/css/styles.css"
+  "tailwindCSS.experimental.configFile": "app/assets/css/main.css"
 }

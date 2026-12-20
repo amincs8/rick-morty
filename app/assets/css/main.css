@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  *,
+  ::after,
+  ::before {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 50dvh;
+  }
+}
+
+@theme {
+  --color-primary: #B2DF28;
+}
+
+@utility container {
+  @apply w-full 2xl:max-w-402 mx-auto px-4;
+}
