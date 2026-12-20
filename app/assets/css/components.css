@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* Inputs */
+@utility text-input {
+  @apply w-full px-4 py-3.5 rounded-2xl text-sm
+    border-none outline-none bg-surface-secondary text-on-surface-secondary
+    placeholder:text-on-surface-secondary;
+}

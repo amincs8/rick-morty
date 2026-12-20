@@ -1,6 +1,7 @@
 @import "tailwindcss";
 
 @import "./safelist.css";
+@import "./components.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -20,10 +21,18 @@
 @theme {
   --color-primary: #b2df28;
 
-  --color-page: #2C2E30;
-  --color-on-page: #FFFFFF;
+  --color-surface: #2c2e30;
+  --color-on-surface: #ffffff;
+
+  --color-surface-secondary: #3b3d3f;
+  --color-on-surface-secondary: #ffffff;
+
+  --color-page: #2c2e30;
+  --color-on-page: #ffffff;
+
+  --font-sans: "Rubik", sans-serif;
 }
 
 @utility container {
-  @apply w-full 2xl:max-w-402 mx-auto px-4;
+  @apply w-full 2xl:max-w-410 mx-auto px-4;
 }
