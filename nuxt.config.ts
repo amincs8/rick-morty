@@ -4,6 +4,9 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineNuxtConfig({
   app: {
     head: {
+      bodyAttrs: {
+        class: "bg-page text-on-page",
+      },
       link: [
         {
           href: "/assets/images/374a4a366e35df3e6eea148bb02030a5.svg",

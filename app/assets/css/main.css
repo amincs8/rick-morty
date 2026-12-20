@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@import "./safelist.css";
+
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -16,7 +18,10 @@
 }
 
 @theme {
-  --color-primary: #B2DF28;
+  --color-primary: #b2df28;
+
+  --color-page: #2C2E30;
+  --color-on-page: #FFFFFF;
 }
 
 @utility container {
