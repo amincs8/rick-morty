@@ -32,6 +32,9 @@ export default defineNuxtConfig({
         },
       ],
     },
+    rootAttrs: {
+      id: "app",
+    },
   },
   compatibilityDate: "2025-07-15",
   components: [
@@ -42,7 +45,7 @@ export default defineNuxtConfig({
   ],
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
-  modules: ["@nuxt/fonts"],
+  modules: ["@nuxt/fonts", "@nuxt/devtools"],
   nitro: {
     preset: "bun",
   },
