@@ -29,8 +29,8 @@ export interface CharacterListQuery {
 
 export interface CharacterListResponse {
   info: {
-    count: 826;
-    pages: 42;
+    count: number;
+    pages: number;
     next: string;
     prev: string;
   };
