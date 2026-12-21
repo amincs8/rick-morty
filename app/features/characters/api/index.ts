@@ -3,7 +3,10 @@ import { objectToSortedString } from "~/shared/object";
 
 import type { Character, CharacterListQuery, CharacterListResponse } from "../types";
 
-export async function fetchCharacters(page: number = 1, query: CharacterListQuery = {}) {
+export async function fetchCharacters(
+  page: number = 1,
+  query: CharacterListQuery = {},
+): Promise<CharacterListResponse> {
   const key = `characters-${page}-${objectToSortedString(query)}`;
   const data = getCache(key);
 
@@ -25,7 +28,7 @@ export async function fetchCharacters(page: number = 1, query: CharacterListQuer
       })
       .catch((error) => {
         if (error?.response?.status === 404) {
-          resolve({ results: [] });
+          resolve({ info: { count: 0, next: "", pages: 0, prev: "" }, results: [] });
         } else {
           reject(error);
         }
@@ -33,7 +36,9 @@ export async function fetchCharacters(page: number = 1, query: CharacterListQuer
   });
 }
 
-export async function fetchCharacter<T extends number | number[]>(id: T) {
+export async function fetchCharacter<T extends number | number[]>(
+  id: T,
+): Promise<T extends number ? Character : Character[]> {
   const sId = Array.isArray(id) ? id.join(",") : String(id);
   const key = `character-${sId}`;
   const data = getCache(key);
