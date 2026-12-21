@@ -1,5 +1,30 @@
 <template>
   <NuxtLayout name="default">
+    <template #header>
+      <div class="py-6">
+        <div class="flex items-center gap-4 bg-surface text-on-surface p-4 rounded-lg">
+          <TextInput
+            placeholder="Search for characters..."
+            input-class="rounded-sm!"
+            v-model="searchText"
+            :delay-update="400"
+            :listeners="{
+              keydown: onKeyDown,
+            }"
+          />
+          <button
+            type="button"
+            class="btn btn-primary text-sm py-3.5 font-medium min-h-12 min-w-12"
+            aria-label="search"
+            @click="onClickSearch"
+          >
+            <Icon name="lucide:search" />
+            <span class="hidden md:inline-block">Search</span>
+            <span>Search</span>
+          </button>
+        </div>
+      </div>
+    </template>
     <div class="container py-8 xl:py-16">
       <template v-if="pending">
         <div
@@ -21,7 +46,7 @@
         />
       </template>
       <template v-else-if="data!.results!.length === 0">
-        <EmptyState :onAction="refresh" />
+        <EmptyState />
       </template>
       <template v-else>
         <div key="data">
@@ -74,6 +99,7 @@ const router = useRouter();
 
 // computeds
 const pageNumber = computed(() => Number(route.params.page) || 1);
+const searchQuery = computed(() => (route.query.s as string) || "");
 
 useSeoMeta({
   description:
@@ -103,18 +129,34 @@ useHead({
 });
 
 // refs
-const searchText = ref("");
+const searchText = ref(searchQuery.value);
 
 //
 const { pending, error, data, refresh } = await useAsyncData(
-  "characters",
+  () => `characters.list-${pageNumber.value}-${searchQuery.value}`,
   () => {
-    return fetchCharacters(pageNumber.value);
-  },
-  {
-    watch: [pageNumber],
+    return fetchCharacters(pageNumber.value, { name: searchQuery.value || undefined });
   },
 );
+
+watch(pending, () => {
+  nextTick(() => {
+    window.scrollTo(0, 0);
+  });
+});
+
+//
+function onClickSearch() {
+  if (!pending.value) {
+    router.push({ name: "characters.list", query: { s: searchText.value || undefined } });
+  }
+}
+
+function onKeyDown(event: KeyboardEvent) {
+  if (event.key === "Enter") {
+    onClickSearch();
+  }
+}
 </script>
 
 <script lang="ts">
