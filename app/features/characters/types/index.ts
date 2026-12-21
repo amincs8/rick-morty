@@ -19,6 +19,14 @@ export interface Character {
   created: string; //Time at which the character was created in the database.
 }
 
+export interface CharacterListQuery {
+  name?: string;
+  status?: string;
+  species?: string;
+  type?: string;
+  gender?: string;
+}
+
 export interface CharacterListResponse {
   info: {
     count: 826;
