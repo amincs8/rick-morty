@@ -1,5 +1,8 @@
 <template>
-  <NuxtLayout name="default">
+  <NuxtLayout
+    name="default"
+    header-shadow-class="hidden xl:block"
+  >
     <template #header>
       <div class="max-sm:pt-2 py-6">
         <div class="flex items-center gap-4 bg-surface text-on-surface p-4 rounded-lg">

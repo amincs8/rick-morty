@@ -1,5 +1,5 @@
 <template>
-  <AppHeader>
+  <AppHeader :shadow-class="headerShadowClass">
     <slot name="header" />
   </AppHeader>
   <main>
@@ -7,4 +7,10 @@
   </main>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import type { ClassValue } from "vue";
+
+defineProps<{
+  headerShadowClass?: ClassValue;
+}>();
+</script>
