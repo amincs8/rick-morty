@@ -2,7 +2,7 @@
   <header class="bg-linear-90 from-page to-50% to-[#0E0E0E] overflow-hidden">
     <div class="container relative z-0">
       <div
-        class="absolute -z-10 w-50 h-38 rounded-full bg-primary blur-[180px] top-[28%] left-40"
+        class="hidden xl:block absolute -z-10 w-50 h-38 rounded-full bg-primary blur-[180px] top-[28%] left-40"
       ></div>
       <div class="py-3 mb-1">
         <a

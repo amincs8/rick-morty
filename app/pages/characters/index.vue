@@ -1,7 +1,7 @@
 <template>
   <NuxtLayout name="default">
     <template #header>
-      <div class="py-6">
+      <div class="max-sm:pt-2 py-6">
         <div class="flex items-center gap-4 bg-surface text-on-surface p-4 rounded-lg">
           <TextInput
             placeholder="Search for characters..."
@@ -20,7 +20,6 @@
           >
             <Icon name="lucide:search" />
             <span class="hidden md:inline-block">Search</span>
-            <span>Search</span>
           </button>
         </div>
       </div>
@@ -74,6 +73,7 @@
               page-route-name="characters.list.page"
               page-param-name="page"
               first-page-route-name="characters.list"
+              :visible-page-count="5"
             />
           </template>
         </div>
