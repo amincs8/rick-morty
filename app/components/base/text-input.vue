@@ -5,6 +5,9 @@
       v-model="textValue"
       :class="['text-input', inputClass]"
       :placeholder
+      @keydown.enter="onEnterKeyDown"
+      autocomplete="off"
+      v-on="listeners"
     />
   </label>
 </template>
@@ -22,6 +25,7 @@ const props = withDefaults(
     inputClass?: ClassValue;
     modelValue?: string;
     delayUpdate?: number | false;
+    listeners?: object;
   }>(),
   {
     delayUpdate: false,
@@ -50,4 +54,9 @@ watch(textValue, (newValue, _oldValue, onCleanUp) => {
     emit("update:modelValue", newValue);
   }
 });
+
+//
+function onEnterKeyDown() {
+  emit("update:modelValue", textValue.value);
+}
 </script>
