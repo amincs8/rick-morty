@@ -46,7 +46,7 @@ export default defineNuxtConfig({
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
   imports: {
-    dirs: ["shared/**"],
+    dirs: ["shared/**/*", "features/**/*"],
   },
   modules: ["@nuxt/fonts", "@nuxt/devtools", "@nuxt/icon"],
   nitro: {
