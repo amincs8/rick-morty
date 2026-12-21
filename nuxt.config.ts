@@ -42,11 +42,15 @@ export default defineNuxtConfig({
       path: "~/components",
       pathPrefix: false,
     },
+    {
+      path: "~/features",
+      pathPrefix: false,
+    },
   ],
   css: ["~/assets/css/main.css"],
   devtools: { enabled: true },
   imports: {
-    dirs: ["shared/**/*", "features/**/*"],
+    dirs: ["~/shared/**", "~/features/**"],
   },
   modules: ["@nuxt/fonts", "@nuxt/devtools", "@nuxt/icon"],
   nitro: {
