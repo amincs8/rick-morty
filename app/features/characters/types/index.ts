@@ -18,3 +18,14 @@ export interface Character {
   url: string; //Link to the character's own URL endpoint.
   created: string; //Time at which the character was created in the database.
 }
+
+export interface CharacterListResponse {
+  info: {
+    count: 826;
+    pages: 42;
+    next: string;
+    prev: string;
+  };
+
+  results: Character[];
+}
