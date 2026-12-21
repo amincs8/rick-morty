@@ -1,12 +1,12 @@
 import { getCache, setCache } from "~/shared/cache";
 import { objectToSortedString } from "~/shared/object";
 
-import type { Character, CharacterListQuery, CharacterListResponse } from "../types";
+import type { ApiResponse, Character, CharacterListQuery } from "../types";
 
 export async function fetchCharacters(
   page: number = 1,
   query: CharacterListQuery = {},
-): Promise<CharacterListResponse> {
+): Promise<ApiResponse<Character>> {
   const key = `characters-${page}-${objectToSortedString(query)}`;
   const data = getCache(key);
 
@@ -16,7 +16,7 @@ export async function fetchCharacters(
 
   return new Promise((resolve, reject) => {
     const client = useRAMClient();
-    client<CharacterListResponse>("/character", {
+    client<ApiResponse<Character>>("/character", {
       query: {
         ...query,
         page: page > 1 ? page : undefined,

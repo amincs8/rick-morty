@@ -1,3 +1,14 @@
+export interface ApiResponse<T> {
+  info: {
+    count: number;
+    pages: number;
+    next: string;
+    prev: string;
+  };
+
+  results: T[];
+}
+
 export interface Character {
   id: number; //The id of the character.
   name: string; //The name of the character.
