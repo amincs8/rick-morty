@@ -6,3 +6,44 @@
     border-none outline-none bg-surface-secondary text-on-surface-secondary
     placeholder:text-on-surface-secondary;
 }
+
+/* Buttons */
+@utility btn {
+  @apply inline-flex items-center justify-center rounded-xl gap-2
+    transition-all duration-300 cursor-pointer px-4 py-2 relative z-0;
+}
+
+@utility btn-text-* {
+  color: --value(--color-*);
+
+  &:hover {
+    color: --value(--color-* -hover);
+  }
+}
+
+@utility btn-* {
+  background-color: --value(--color-*);
+  background-color: color-mix(
+    in oklab,
+    --value(--color-*) --modifier([percentage], 100%),
+    transparent
+  );
+  color: --value(--color-on-*);
+
+  &:hover {
+    background-color: --value(--color-* -hover);
+  }
+}
+@utility btn-outline {
+  @apply border border-line hover:bg-line;
+}
+
+@utility btn-outline-* {
+  border-width: calc(--value(integer) * 1px);
+  border-color: --value(--color-*);
+
+  &:hover {
+    background-color: --value(--color-*);
+    color: --value(--color-on-*);
+  }
+}

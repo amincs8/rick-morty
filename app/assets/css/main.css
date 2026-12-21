@@ -20,6 +20,9 @@
 
 @theme {
   --color-primary: #b2df28;
+  --color-on-primary: black;
+  --color-primary-hover: --alpha(var(--color-primary) / 75%);;
+  --color-on-primary-hover: black;
 
   --color-surface: #2c2e30;
   --color-on-surface: #ffffff;
@@ -29,6 +32,8 @@
 
   --color-page: #2c2e30;
   --color-on-page: #ffffff;
+
+  --color-line: #404244;
 
   --font-sans: "Rubik", sans-serif;
 }
