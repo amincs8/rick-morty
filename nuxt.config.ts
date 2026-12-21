@@ -48,7 +48,7 @@ export default defineNuxtConfig({
   imports: {
     dirs: ["shared/**"],
   },
-  modules: ["@nuxt/fonts", "@nuxt/devtools"],
+  modules: ["@nuxt/fonts", "@nuxt/devtools", "@nuxt/icon"],
   nitro: {
     preset: "bun",
   },
