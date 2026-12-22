@@ -1,14 +1,3 @@
-export interface ApiResponse<T> {
-  info: {
-    count: number;
-    pages: number;
-    next: string;
-    prev: string;
-  };
-
-  results: T[];
-}
-
 export interface Character {
   id: number; //The id of the character.
   name: string; //The name of the character.
@@ -38,7 +27,38 @@ export interface CharacterListQuery {
   gender?: string;
 }
 
-export interface CharacterListResponse {
+export interface Episode {
+  id: number;
+  name: string;
+  air_date: string;
+  episode: string;
+  characters: string[];
+  url: string;
+  created: string;
+}
+
+export interface EpisodesListQuery {
+  name?: string;
+  episode?: string;
+}
+
+export interface Location {
+  id: number;
+  name: string;
+  type: string;
+  dimension: string;
+  residents: string[];
+  url: string;
+  created: string;
+}
+
+export interface LocationsListQuery {
+  name?: string;
+  type?: string;
+  dimension?: string;
+}
+
+export interface RamApiListResponse<T> {
   info: {
     count: number;
     pages: number;
@@ -46,5 +66,5 @@ export interface CharacterListResponse {
     prev: string;
   };
 
-  results: Character[];
+  results: T[];
 }
