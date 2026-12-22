@@ -47,14 +47,14 @@
           :retry="refresh"
         />
       </template>
-      <template v-else-if="data!.results!.length === 0">
+      <template v-else-if="characters!.results!.length === 0">
         <EmptyState />
       </template>
       <template v-else>
         <div key="data">
           <div :class="gridClass">
             <template
-              v-for="ch of data!.results"
+              v-for="ch of characters!.results"
               :key="ch.id"
             >
               <CharacterCart
@@ -66,10 +66,10 @@
               />
             </template>
           </div>
-          <template v-if="data!.info.pages > 1">
+          <template v-if="characters!.info.pages > 1">
             <Pagination
               class="mt-10"
-              :total-items="data!.info.count"
+              :total-items="characters!.info.count"
               :page-size="20"
               :pageNumber="pageNumber"
               render-as="link"
@@ -119,7 +119,6 @@ useSeoMeta({
 
     return `${t} | Explore All Characters`;
   },
-  twitterCard: "summary_large_image",
 });
 
 useHead({
@@ -135,7 +134,12 @@ useHead({
 const searchText = ref(searchQuery.value);
 
 //
-const { pending, error, data, refresh } = await useAsyncData(
+const {
+  pending,
+  error,
+  data: characters,
+  refresh,
+} = await useAsyncData(
   () => `characters.list-${pageNumber.value}-${searchQuery.value}`,
   () => {
     return fetchCharacters(pageNumber.value, { name: searchQuery.value || undefined });
