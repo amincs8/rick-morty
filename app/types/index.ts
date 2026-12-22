@@ -20,6 +20,7 @@ export interface Character {
 }
 
 export interface CharacterListQuery {
+  page?: number;
   name?: string;
   status?: string;
   species?: string;
@@ -38,6 +39,7 @@ export interface Episode {
 }
 
 export interface EpisodesListQuery {
+  page?: number;
   name?: string;
   episode?: string;
 }
@@ -53,6 +55,7 @@ export interface Location {
 }
 
 export interface LocationsListQuery {
+  page?: number;
   name?: string;
   type?: string;
   dimension?: string;

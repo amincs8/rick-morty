@@ -139,10 +139,13 @@ const {
   error,
   data: characters,
   refresh,
-} = await useAsyncData(
+} = useAsyncData(
   () => `characters.list-${pageNumber.value}-${searchQuery.value}`,
   () => {
-    return fetchCharacters(pageNumber.value, { name: searchQuery.value || undefined });
+    return fetchRamList("character", {
+      name: searchQuery.value || undefined,
+      page: pageNumber.value,
+    });
   },
 );
 

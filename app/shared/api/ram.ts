@@ -1,22 +1,19 @@
-interface ListResponse {
-  characters: Character;
-  episodes: Episode;
-  locations: Location;
+interface RamRequest {
+  character: {
+    itemType: Character;
+    listQuery: CharacterListQuery;
+  };
+  episode: {
+    itemType: Episode;
+    listQuery: EpisodesListQuery;
+  };
+  location: {
+    itemType: Location;
+    listQuery: LocationsListQuery;
+  };
 }
 
-interface ItemResponse {
-  character: Character;
-  episode: Episode;
-  location: Location;
-}
-
-const LIST_END_POINTS: Record<keyof ListResponse, string> = {
-  characters: "/character",
-  episodes: "/episode",
-  locations: "/location",
-};
-
-const ITEM_END_POINTS: Record<keyof ItemResponse, string> = {
+const END_POINTS: Record<keyof RamRequest, string> = {
   character: "/character",
   episode: "/episode",
   location: "/location",
@@ -36,10 +33,10 @@ export function ramApiClient() {
 }
 
 export async function fetchRamList<
-  Name extends keyof ListResponse,
-  Result extends ApiListResponse<ListResponse[Name]>,
->(name: Name, page: number, query: object): Promise<Result> {
-  const key = `${name}-${page}-${objectToSortedString(query)}`;
+  Name extends keyof RamRequest,
+  Result extends RamApiListResponse<RamRequest[Name]["itemType"]>,
+>(name: Name, query: RamRequest[Name]["listQuery"]): Promise<Result> {
+  const key = `${name}-${objectToSortedString(query)}`;
   const data = getCache(key);
 
   if (data) {
@@ -48,11 +45,8 @@ export async function fetchRamList<
 
   return new Promise((resolve, reject) => {
     const client = ramApiClient();
-    client<Result>(LIST_END_POINTS[name], {
-      query: {
-        ...query,
-        page: page > 1 ? page : undefined,
-      },
+    client<Result>(END_POINTS[name], {
+      query: query,
     })
       .then((res: Result) => {
         setCache(key, res, 900);
@@ -72,9 +66,11 @@ export async function fetchRamList<
 }
 
 export async function fetchRamItem<
-  Name extends keyof ItemResponse,
+  Name extends keyof RamRequest,
   Id extends number | number[],
-  Result extends (Id extends number ? ItemResponse[Name] : ItemResponse[Name][]),
+  Result extends (Id extends number
+    ? RamRequest[Name]["itemType"]
+    : RamRequest[Name]["itemType"][]),
 >(name: Name, id: Id): Promise<Result> {
   const sId = Array.isArray(id) ? id.join(",") : String(id);
   const key = `${name}-${sId}`;
@@ -87,7 +83,7 @@ export async function fetchRamItem<
   return new Promise((resolve, reject) => {
     const client = ramApiClient();
 
-    client<Result>(`${ITEM_END_POINTS[name]}/${sId}`)
+    client<Result>(`${END_POINTS[name]}/${sId}`)
       .then((res) => {
         setCache(key, res, 900);
         resolve(res);
