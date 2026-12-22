@@ -6,8 +6,8 @@
         :class="shadowClass"
       ></div>
       <div class="py-3 mb-1">
-        <a
-          href="/"
+        <NuxtLink
+          :to="{ name: 'home' }"
           title="Rick & Morty Home Page"
         >
           <img
@@ -17,7 +17,7 @@
             class="w-29 h-9 leading-8"
             alt="Rick & Morty"
           />
-        </a>
+        </NuxtLink>
       </div>
       <slot />
     </div>
