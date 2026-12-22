@@ -1,3 +1,5 @@
+import type { Location } from "#imports";
+
 interface RamRequest {
   character: {
     itemType: Character;
@@ -19,13 +21,15 @@ const END_POINTS: Record<keyof RamRequest, string> = {
   location: "/location",
 };
 
+let _baseRamApiURL = "";
 let _client: ReturnType<typeof $fetch.create> | null = null;
 
 export function ramApiClient() {
   if (_client === null) {
     const config = useRuntimeConfig();
+    _baseRamApiURL = config.public.rickAndMortiApiBase;
     _client = $fetch.create({
-      baseURL: config.public.rickAndMortiApiBase,
+      baseURL: _baseRamApiURL,
     });
   }
 
@@ -67,13 +71,13 @@ export async function fetchRamList<
 
 export async function fetchRamItem<
   Name extends keyof RamRequest,
-  Id extends number | number[],
-  Result extends (Id extends number
+  Id extends number | string | (number | string)[],
+  Result extends (Id extends number | string
     ? RamRequest[Name]["itemType"]
     : RamRequest[Name]["itemType"][]),
 >(name: Name, id: Id): Promise<Result> {
   const sId = Array.isArray(id) ? id.join(",") : String(id);
-  const key = `${name}-${sId}`;
+  const key = `${name}-${objectToSortedString(sId)}`;
   const data = getCache(key);
 
   if (data) {
@@ -90,4 +94,19 @@ export async function fetchRamItem<
       })
       .catch(reject);
   });
+}
+
+export async function fetchItemFromUrls<
+  Name extends keyof RamRequest,
+  U extends string | string[],
+  Result extends (U extends string ? RamRequest[Name]["itemType"] : RamRequest[Name]["itemType"][]),
+>(name: Name, urls: U): Promise<Result> {
+  const baseURL = `${_baseRamApiURL}${END_POINTS[name]}/`;
+  const ids: string[] = [];
+  const _urls = (Array.isArray(urls) ? urls : [urls]) as string[];
+
+  for (const url of _urls) {
+    ids.push(url.replace(baseURL, ""));
+  }
+  return fetchRamItem(name, ids) as Promise<Result>;
 }
