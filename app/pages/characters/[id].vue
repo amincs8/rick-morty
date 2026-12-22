@@ -28,27 +28,37 @@
             class="mb-8 xl:mb-16"
             :is-loading="pending || !character"
           >
-            <template
-              v-for="ep of character!.episodesData"
-              :key="ep.id"
+            <TransitionGroup
+              name="slide-up"
+              appear
             >
-              <CharacterDataCart
-                :name="ep.name"
-                :title="ep.episode"
-                :value="ep.air_date"
-              />
-            </template>
+              <template
+                v-for="ep of character!.episodesData"
+                :key="ep.id"
+              >
+                <CharacterDataCart
+                  :name="ep.name"
+                  :title="ep.episode"
+                  :value="ep.air_date"
+                />
+              </template>
+            </TransitionGroup>
           </CharacterData>
           <CharacterData
             title="Locations"
             icon-name="heroicons:map-pin-16-solid"
             :is-loading="pending || !character!.locationData"
           >
-            <CharacterDataCart
-              :name="character!.locationData!.name"
-              :title="character!.locationData!.type"
-              :value="character!.locationData!.dimension"
-            />
+            <TransitionGroup
+              name="slide-up"
+              appear
+            >
+              <CharacterDataCart
+                :name="character!.locationData!.name"
+                :title="character!.locationData!.type"
+                :value="character!.locationData!.dimension"
+              />
+            </TransitionGroup>
           </CharacterData>
         </div>
       </template>

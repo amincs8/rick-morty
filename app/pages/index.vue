@@ -1,31 +1,33 @@
 <template>
   <div class="container py-8 xl:py-16">
     <div class="flex flex-col gap-6 xl:gap-12 items-center">
-      <template
-        v-for="item of SECTIONS"
-        :key="item.title"
-      >
-        <NuxtLink
-          :to="item.to"
-          :title="item.title"
-          class="btn group/item block bg-surface text-on-surface border border-line rounded-2xl p-4 hover:border-primary hover:text-primary"
+      <TransitionGroup name="slide-up" appear>
+        <template
+          v-for="item of SECTIONS"
+          :key="item.title"
         >
-          <div class="flex flex-wrap items-center gap-4">
-            <div class="rounded-lg overflow-hidden">
-              <img
-                :src="item.image"
-                class="group-hover/item:scale-105 transition-transform duration-300 object-cover"
-                width="320"
-                loading="lazy"
-              />
+          <NuxtLink
+            :to="item.to"
+            :title="item.title"
+            class="btn group/item block bg-surface text-on-surface border border-line rounded-2xl p-4 hover:border-primary hover:text-primary"
+          >
+            <div class="flex flex-wrap items-center gap-4">
+              <div class="rounded-lg overflow-hidden">
+                <img
+                  :src="item.image"
+                  class="group-hover/item:scale-105 transition-transform duration-300 object-cover"
+                  width="320"
+                  loading="lazy"
+                />
+              </div>
+              <div>
+                <div class="text-2xl xl:text-3xl font-medium">{{ item.title }}</div>
+                <div class="xl:text-xl text-slate-300">{{ item.description }}</div>
+              </div>
             </div>
-            <div>
-              <div class="text-2xl xl:text-3xl font-medium">{{ item.title }}</div>
-              <div class="xl:text-xl text-slate-300">{{ item.description }}</div>
-            </div>
-          </div>
-        </NuxtLink>
-      </template>
+          </NuxtLink>
+        </template>
+      </TransitionGroup>
     </div>
   </div>
 </template>

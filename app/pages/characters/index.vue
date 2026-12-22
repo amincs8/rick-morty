@@ -52,7 +52,12 @@
       </template>
       <template v-else>
         <div key="data">
-          <div :class="gridClass">
+          <TransitionGroup
+            name="slide-up"
+            tag="div"
+            :class="gridClass"
+            appear
+          >
             <template
               v-for="ch of characters!.results"
               :key="ch.id"
@@ -65,7 +70,8 @@
                 :image="ch.image"
               />
             </template>
-          </div>
+          </TransitionGroup>
+
           <template v-if="characters!.info.pages > 1">
             <Pagination
               class="mt-10"
