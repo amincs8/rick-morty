@@ -85,7 +85,7 @@ const {
   pending,
   error,
   refresh,
-} = await useAsyncData(
+} = useAsyncData(
   () => `character-${characterId.value}`,
   async () => {
     const charResult = await fetchRamItem("character", characterId.value);
