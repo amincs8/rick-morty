@@ -53,12 +53,12 @@ const SECTIONS = [
     title: "Characters",
     to: { name: "characters.list" },
   },
-  // {
-  //   description: "Explore adventures from across the dimensions.",
-  //   image: "/assets/images/e552e71ba58c4fdf30e3fcabf31b3ab5.jpeg",
-  //   title: "Episodes",
-  //   to: { name: "episodes.list" },
-  // },
+  {
+    description: "Explore adventures from across the dimensions.",
+    image: "/assets/images/e552e71ba58c4fdf30e3fcabf31b3ab5.jpeg",
+    title: "Episodes",
+    to: { name: "episodes.list" },
+  },
   // {
   //   description: "Discover strange worlds and extraordinary places.",
   //   image: "/assets/images/006c6939f3237d0c0b7a42d79ad4baa9.jpeg",
