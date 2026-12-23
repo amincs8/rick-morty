@@ -81,6 +81,7 @@
               render-as="link"
               page-route-name="characters.list.page"
               page-param-name="page"
+              :page-query="{ s: searchQuery }"
               first-page-route-name="characters.list"
               :visible-page-count="5"
             />
