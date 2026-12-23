@@ -25,7 +25,9 @@ interface PaginationOptions {
   pageRouteName?: string;
   firstPageRouteName?: string;
   pageParamName?: string;
+  pageParam?: Record<string, string | number>;
   pageQueryName?: string;
+  pageQuery?: Record<string, string | number>;
   pagePath?: string;
   firstPagePath?: string;
 }
@@ -55,6 +57,8 @@ type NavigationOptions = Pick<
   | "pageQueryName"
   | "pagePath"
   | "firstPagePath"
+  | "pageQuery"
+  | "pageParam"
 >;
 
 function createNode(
@@ -133,16 +137,21 @@ const RENDER_AS_META: Record<
   },
 
   link: {
-    propsCreator: ({ pageRouteName, firstPageRouteName, pageParamName, pageQueryName }, page) => {
+    propsCreator: (
+      { pageRouteName, firstPageRouteName, pageParamName, pageQueryName, pageQuery, pageParam },
+      page,
+    ) => {
       const to: Record<string, unknown> = {
         name: page === 1 ? firstPageRouteName : pageRouteName,
+        params: { ...pageParam },
+        query: { ...pageQuery },
       };
 
       if (page !== 1) {
         if (pageParamName) {
-          to.params = { [pageParamName]: page };
+          (to.params as Record<string, unknown>)[pageParamName] = page;
         } else if (pageQueryName) {
-          to.query = { [pageQueryName]: page };
+          (to.query as Record<string, unknown>)[pageQueryName] = page;
         }
       }
 

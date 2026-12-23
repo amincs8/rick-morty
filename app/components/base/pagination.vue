@@ -59,7 +59,9 @@ const props = withDefaults(
     pageRouteName?: string;
     firstPageRouteName?: string;
     pageParamName?: string;
+    pageParam?: Record<string, string | number>;
     pageQueryName?: string;
+    pageQuery?: Record<string, string | number>;
     pagePath?: string;
     firstPagePath?: string;
   }>(),
