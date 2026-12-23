@@ -22,12 +22,25 @@
       </template>
       <template v-else>
         <div>
-          <CharacterData
+          <DataBox
             title="Episodes"
             icon-name="fa7-solid:rectangle-list"
             class="mb-8 xl:mb-16"
             :is-loading="pending || !character"
           >
+            <template #loading>
+              <TransitionGroup
+                name="slide-up"
+                appear
+              >
+                <template
+                  v-for="index in 8"
+                  :key="index"
+                >
+                  <CharacterDataCartSkeleton />
+                </template>
+              </TransitionGroup>
+            </template>
             <TransitionGroup
               name="slide-up"
               appear
@@ -36,19 +49,37 @@
                 v-for="ep of character!.episodesData"
                 :key="ep.id"
               >
-                <CharacterDataCart
-                  :name="ep.name"
-                  :title="ep.episode"
-                  :value="ep.air_date"
-                />
+                <NuxtLink
+                  :to="{ name: 'episode.item', params: { id: ep.id } }"
+                  :title="`Episode ${ep.name}`"
+                >
+                  <CharacterDataCart
+                    :name="ep.name"
+                    :title="ep.episode"
+                    :value="ep.air_date"
+                  />
+                </NuxtLink>
               </template>
             </TransitionGroup>
-          </CharacterData>
-          <CharacterData
+          </DataBox>
+          <DataBox
             title="Locations"
             icon-name="heroicons:map-pin-16-solid"
             :is-loading="pending || !character!.locationData"
           >
+            <template #loading>
+              <TransitionGroup
+                name="slide-up"
+                appear
+              >
+                <template
+                  v-for="index in 8"
+                  :key="index"
+                >
+                  <CharacterDataCartSkeleton />
+                </template>
+              </TransitionGroup>
+            </template>
             <TransitionGroup
               name="slide-up"
               appear
@@ -59,7 +90,7 @@
                 :value="character!.locationData!.dimension"
               />
             </TransitionGroup>
-          </CharacterData>
+          </DataBox>
         </div>
       </template>
     </div>
@@ -78,7 +109,6 @@ const route = useRoute();
 
 //
 const characterId = computed(() => Number(route.params.id) || 0);
-
 //
 const {
   data: character,
