@@ -52,9 +52,9 @@ export default defineNuxtConfig({
   imports: {
     dirs: ["~/shared/**", "~/features/**"],
   },
-  modules: ["@nuxt/fonts", "@nuxt/devtools", "@nuxt/icon"],
+  modules: ["@nuxt/fonts", "@nuxt/devtools", "@nuxt/icon", "@netlify/nuxt"],
   nitro: {
-    preset: "bun",
+    preset: "netlify",
   },
   runtimeConfig: {
     public: {

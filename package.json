@@ -23,6 +23,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
     "@commitlint/prompt-cli": "^21.3.0",
+    "@netlify/nuxt": "^1.0.1",
     "@nuxt/devtools": "^4.3.0",
     "@nuxt/fonts": "^1.2.2",
     "@nuxt/icon": "^2.6.5",
