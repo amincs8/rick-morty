@@ -19,7 +19,7 @@
 </template>
 
 <script setup lang="ts">
-import { episodeNormalize } from "~/shared/convert";
+import { normalizeEpisodeName } from "~/shared/convert";
 
 const props = defineProps<{
   id: number;
@@ -29,5 +29,5 @@ const props = defineProps<{
 }>();
 
 // Computeds
-const cEpisode = computed(() => episodeNormalize(props.episode));
+const cEpisode = computed(() => normalizeEpisodeName(props.episode));
 </script>

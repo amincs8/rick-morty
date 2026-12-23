@@ -1,4 +1,4 @@
-export function episodeNormalize(value: string) {
+export function normalizeEpisodeName(value: string) {
   const result = { episode: "", season: "" };
 
   const match = value.match(/(S(\d+))(E(\d+))/);
@@ -9,5 +9,4 @@ export function episodeNormalize(value: string) {
   }
 
   return result;
-  // return value.replace(/S(\d+)/, "Season $1").replace(/E(\d+)/, " . Episode $1");
 }
