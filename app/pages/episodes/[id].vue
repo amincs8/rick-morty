@@ -26,7 +26,17 @@
             :is-loading="pending || !episode?.charactersData"
           >
             <template #loading>
-              <CharacterCartSkeleton />
+              <TransitionGroup
+                name="slide-up"
+                appear
+              >
+                <template
+                  v-for="index in 8"
+                  :key="index"
+                >
+                  <CharacterCartSkeleton />
+                </template>
+              </TransitionGroup>
             </template>
             <TransitionGroup
               name="slide-up"
@@ -64,7 +74,6 @@ const route = useRoute();
 
 //
 const episodeId = computed(() => Number(route.params.id) || 0);
-
 //
 const {
   data: episode,
