@@ -9,7 +9,7 @@
       />
     </div>
     <div class="grow">
-      <div class="font-medium text-2xl/[28px] lg:text-[32px]/[38px]">{{ name }}</div>
+      <h1 class="font-medium text-2xl/[28px] lg:text-[32px]/[38px]">{{ name }}</h1>
       <div class="flex items-center gap-2 mt-2">
         <div
           class="size-3 rounded-full"
